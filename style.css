@@ -386,3 +386,7 @@ body::after { right:0; transform:scaleX(-1); }
 @media (max-width:720px) { .workspace .preview { padding-inline:2px; } .workspace .preview .section-heading { padding-inline:6px; } .workspace .preview > .hint { padding-inline:6px; } }
 
 .layer-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}.layer-buttons[hidden]{display:none}.layer-buttons button,#circle-mode{padding:8px;min-height:36px;font-size:.8rem}.layer-buttons button[aria-pressed=true],#circle-mode[aria-pressed=true]{outline:2px solid currentColor}.ring-panel h2:not(#rings-title){margin-top:12px}.workspace #stickers .ring img{object-fit:contain}
+
+.workspace .jog-wheel .stage { overflow:hidden; border-radius:3px; transition:border-radius 350ms cubic-bezier(.22,.61,.36,1); }
+.workspace .jog-wheel .stage.circle-preview { border-radius:50%; }
+@media (prefers-reduced-motion:reduce) { .workspace .jog-wheel .stage { transition:none; } }
