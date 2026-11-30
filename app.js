@@ -77,9 +77,7 @@ function composite(target) {
 
 function update() {
   composite(canvas);
-  canvas.style.clipPath = circlePreview ? 'circle(50%)' : 'none';
-  canvas.parentElement.style.borderRadius = circlePreview ? '50%' : '3px';
-  canvas.parentElement.style.overflow = 'hidden';
+  canvas.parentElement.classList.toggle('circle-preview', circlePreview);
   const editing = activeSticker || position;
   get('adjust-title').textContent = activeSticker ? 'ミニキャラを調整' : '写真を調整';
   get('sticker-tools').hidden = !activeSticker;
