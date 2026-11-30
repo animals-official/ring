@@ -446,3 +446,33 @@ main::after{background-image:url("./assets/jungle-right.webp");transform:none;ma
 .workspace input[type=range]::-moz-range-thumb{width:36px;height:40px;border:1px solid #88898c;border-radius:4px;background:linear-gradient(90deg,transparent 47%,#d4b982 47% 53%,transparent 53%),repeating-linear-gradient(0deg,#17181a 0 2px,#3b3d40 2px 7px);box-shadow:0 3px 6px #000c,inset 0 1px #ffffff44}
 .workspace .move button,.workspace .secondary,.workspace .layer-buttons button{background:linear-gradient(#34353a,#141518);border-color:#66676b;border-radius:4px;box-shadow:inset 0 1px #ffffff30,0 2px #050506}.workspace .primary:not(:disabled){border-radius:5px;box-shadow:inset 0 1px #fff8,0 0 12px #d4b98255}
 @media(max-width:720px){main::before,main::after{width:105px;opacity:.85}main{padding-inline:10px}.workspace{padding:9px}.workspace .preview{padding:8px}}
+
+/* Physical console chassis: entirely CSS, no new image assets. */
+.workspace{--cut:25px;--rail:22px;isolation:isolate;position:relative;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;padding:calc(var(--rail) + 8px);gap:14px}
+.workspace>.chassis-skin{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 12px 18px #000c)}
+.chassis-skin::before,.chassis-skin::after,.chassis-inset{content:"";position:absolute;clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.chassis-skin::before{inset:0;background:linear-gradient(125deg,#08090b 0%,#b6b6b4 3%,#36383a 8%,#121315 24%,#77797b 45%,#d3c6ac 49%,#323437 53%,#101113 80%,#8b8983 96%,#090a0b)}
+.chassis-skin::after{inset:3px;z-index:0;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,#00000012 1px 3px),linear-gradient(110deg,#353639,#0a0b0d 12%,#26272a 48%,#101113 82%,#424345)}
+.chassis-inset{inset:var(--rail);z-index:1;background:linear-gradient(145deg,#050506,#77787a 48%,#0a0b0c 52%,#424345);--cut:12px}
+.chassis-inset::after{content:"";position:absolute;inset:2px;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(135deg,#191a1d,#090a0c);clip-path:inherit}
+.chassis-vent{position:absolute;z-index:2;top:48px;bottom:48px;width:10px;background:radial-gradient(circle,#000 1.4px,#38393b 1.8px,transparent 2.4px) 0 0/5px 5px,#18191b;border:1px solid #08090a;border-radius:3px;box-shadow:inset 0 1px 4px #000}
+.chassis-vent.left{left:7px}.chassis-vent.right{right:7px}
+.chassis-screw{position:absolute;z-index:3;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#777,#252629 42%,#050506 65%,#777 72%,#151618 83%);box-shadow:0 1px 2px #000}
+.chassis-screw::after{content:"";position:absolute;inset:4px;background:#08090a;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.chassis-screw.tl{top:20px;left:9px}.chassis-screw.tr{top:20px;right:9px}.chassis-screw.bl{bottom:20px;left:9px}.chassis-screw.br{bottom:20px;right:9px}.chassis-screw.ml{top:50%;left:5px}.chassis-screw.mr{top:50%;right:5px}
+.chassis-led{position:absolute;z-index:3;top:12px;width:27px;height:4px;border-radius:2px;background:#ff3349;box-shadow:0 0 3px #fff,0 0 10px #ff1939,0 0 18px #ff1939}
+.chassis-led.left{left:8px;transform:rotate(-45deg)}.chassis-led.right{right:8px;transform:rotate(45deg)}
+.workspace .deck-brand{background:linear-gradient(#343538,#101113 35%,#08090a 65%,#242528);border:1px solid #66676a;border-radius:4px;padding:12px;box-shadow:inset 0 1px #ffffff45,0 3px 5px #000}
+.workspace .deck-brand i{background:#ff344b;box-shadow:0 0 8px #ff344b}
+.workspace .panel{border:1px solid #77787a;border-radius:5px;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(150deg,#252629,#0b0c0e 45%,#18191c);box-shadow:inset 0 0 0 2px #060708,inset 0 0 0 3px #3d3e41,0 3px 7px #000}
+.workspace .panel::before{display:none}
+.workspace .section-heading h2::before{content:"///";color:#ff4355;font-style:italic;letter-spacing:-2px;margin-right:8px;text-shadow:0 0 5px #ff233655}
+.workspace .material-tabs{padding:5px;background:#050607;border:1px solid #777;border-radius:4px;box-shadow:inset 0 2px 5px #000}
+.workspace .material-tabs button{border:1px solid #a29b8b;background:linear-gradient(#55565a,#191a1c 20%,#08090a 65%,#303134);box-shadow:inset 0 0 0 2px #08090a,inset 0 3px #ffffff40,0 2px 4px #000}
+.workspace .material-tabs button[aria-pressed=true]{background:linear-gradient(#c32b42,#790b1e 25%,#420711 70%,#b61932);border-color:#ff8993;box-shadow:inset 0 0 0 2px #590b17,inset 0 0 12px #ff4157,0 0 8px #ff2336aa}
+.workspace .jog-wheel{position:relative;padding:7px;background:linear-gradient(135deg,#77787a,#111214 25%,#37383a 75%,#aaa39a);border:1px solid #888;border-radius:5px;box-shadow:0 3px 8px #000}
+.workspace .jog-wheel .stage{width:100%;border:2px solid #08090b;box-shadow:0 0 0 1px #777,0 0 0 3px #17181a}
+.display-meter{position:absolute;top:36%;height:28%;width:5px;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#08090b 5px 8px),linear-gradient(0deg,#22f47b 0 50%,#f8d64b 50% 78%,#ff3349 78%);box-shadow:0 0 6px #ffb34455;border-radius:1px;z-index:2}
+.display-meter.left{left:1px}.display-meter.right{right:1px}
+.workspace .faders{border:1px solid #777;background:linear-gradient(#050607,#111214);box-shadow:inset 0 0 0 2px #252629,inset 0 3px 8px #000}
+@media(max-width:720px){.workspace{--cut:14px;--rail:10px;padding:14px;gap:10px}.chassis-vent{width:4px}.chassis-vent.left{left:3px}.chassis-vent.right{right:3px}.chassis-screw{width:8px;height:8px}.chassis-screw::after{inset:2px}.chassis-screw.tl,.chassis-screw.bl,.chassis-screw.ml{left:2px}.chassis-screw.tr,.chassis-screw.br,.chassis-screw.mr{right:2px}.chassis-led{width:13px;top:6px}.chassis-led.left{left:3px}.chassis-led.right{right:3px}.workspace .deck-brand{padding:8px}.workspace .jog-wheel{padding:4px}.display-meter{width:2px}.workspace .panel{min-width:0}.workspace .preview{padding:7px}}
