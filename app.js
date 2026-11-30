@@ -23,6 +23,9 @@ exportCanvas.width = SIZE;
 exportCanvas.height = SIZE;
 
 let photo;
+const stickers = [];
+let activeSticker = null;
+let circlePreview = false;
 let ring;
 let selectedButton;
 let ringPending = false;
@@ -41,9 +44,7 @@ function composite(target) {
   ctx.scale(target.width / SIZE, target.height / SIZE);
   if (photo) {
     ctx.save();
-    ctx.beginPath();
-    ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2, 0, Math.PI * 2);
-    ctx.clip();
+
     ctx.translate(SIZE / 2 + position.x, SIZE / 2 + position.y);
     ctx.rotate(position.angle * Math.PI / 180);
     const scale = SIZE / Math.min(photo.width, photo.height) * position.zoom;
@@ -59,16 +60,30 @@ function composite(target) {
     const scale = SIZE / Math.max(width, height);
     ctx.drawImage(ring, (SIZE - width * scale) / 2, (SIZE - height * scale) / 2, width * scale, height * scale);
   }
+  for (const s of stickers) {
+    ctx.save();
+    ctx.translate(SIZE/2+s.x,SIZE/2+s.y);
+    ctx.rotate(s.angle*Math.PI/180);
+    ctx.scale(s.flip?-1:1,1);
+    const scale=SIZE*.3*s.zoom/Math.max(s.image.naturalWidth,s.image.naturalHeight);
+    const w=s.image.naturalWidth*scale,h=s.image.naturalHeight*scale;
+    ctx.drawImage(s.image,-w/2,-h/2,w,h);
+    ctx.restore();
+  }
 }
 
 function update() {
   composite(canvas);
+  canvas.style.clipPath = circlePreview ? 'circle(50%)' : 'none';
+  const editing = activeSticker || position;
+  get('adjust-title').textContent = activeSticker ? 'ミニキャラを調整' : '写真を調整';
+  get('sticker-tools').hidden = !activeSticker;
   previewPicker.hidden = Boolean(photo);
   removePhoto.disabled = !photo || photoInput.disabled;
-  canvas.classList.toggle('editable', Boolean(photo));
-  for (const control of [zoom, rotation, get('reset'), ...moveButtons]) control.disabled = !photo;
-  zoom.value = Math.round(position.zoom * 100);
-  rotation.value = position.angle;
+  canvas.classList.toggle('editable', Boolean(photo || activeSticker));
+  for (const control of [zoom, rotation, get('reset'), ...moveButtons]) control.disabled = !photo && !activeSticker;
+  zoom.value = Math.round(editing.zoom * 100);
+  rotation.value = editing.angle;
   get('zoom-value').value = zoom.value + '%';
   get('rotation-value').value = rotation.value + '°';
 
@@ -79,7 +94,7 @@ function update() {
   openImage.hidden = true;
   save.disabled = share.disabled = true;
   get('export-status').textContent = '';
-  if (!photo || !ring || ringPending) return;
+  if (!photo || ringPending) return;
 
   exportTimer = setTimeout(() => {
     composite(exportCanvas);
@@ -156,25 +171,27 @@ function constrainZoom(value) {
 }
 
 zoom.addEventListener('input', () => {
-  position.zoom = Number(zoom.value) / 100;
+  (activeSticker || position).zoom = Number(zoom.value) / 100;
   update();
 });
 rotation.addEventListener('input', () => {
-  position.angle = Number(rotation.value);
+  (activeSticker || position).angle = Number(rotation.value);
   update();
 });
 get('reset').addEventListener('click', () => {
-  Object.assign(position, defaults);
+  Object.assign(activeSticker || position, defaults);
+  if(activeSticker) activeSticker.flip=false;
   update();
 });
 for (const button of moveButtons) {
   button.addEventListener('click', () => {
-    position.x += MOVE_STEP * Number(button.dataset.x || 0);
-    position.y += MOVE_STEP * Number(button.dataset.y || 0);
+    (activeSticker || position).x += MOVE_STEP * Number(button.dataset.x || 0);
+    (activeSticker || position).y += MOVE_STEP * Number(button.dataset.y || 0);
     update();
   });
 }
 
+function photoPosition(){return position;}
 function point(event) {
   const rect = canvas.getBoundingClientRect();
   return {
@@ -192,7 +209,7 @@ function gesture() {
   };
 }
 canvas.addEventListener('pointerdown', (event) => {
-  if (!photo || event.button !== 0 || pointers.size >= 2) return;
+  if ((!photo && !activeSticker) || event.button !== 0 || pointers.size >= 2) return;
   pointers.set(event.pointerId, point(event));
   canvas.setPointerCapture(event.pointerId);
 });
@@ -201,6 +218,7 @@ canvas.addEventListener('pointermove', (event) => {
   const before = gesture();
   pointers.set(event.pointerId, point(event));
   const after = gesture();
+  const position = activeSticker || photoPosition();
   const nextZoom = before.distance ? constrainZoom(position.zoom * after.distance / before.distance) : position.zoom;
   const ratio = nextZoom / position.zoom;
   position.x = after.x + (position.x - before.x) * ratio;
@@ -273,7 +291,7 @@ async function loadRings() {
       });
       return { button, image, url };
     });
-    get('rings').replaceChildren(...buttons.map(({ button }) => button));
+    get('rings').append(...buttons.map(({ button }) => button));
     const [first] = buttons;
     await chooseRing(first.button, first.image, first.url);
   } catch {
@@ -326,5 +344,52 @@ save.addEventListener('click', () => {
 share.addEventListener('click', sharePng);
 openImage.addEventListener('click', () => openPng(true));
 
-update();
+
+function selectSticker(s) {
+  activeSticker=s;
+  pointers.clear();
+  const list=get('sticker-layers');
+  list.replaceChildren();
+  for(const layer of [null,...stickers]){
+    const b=document.createElement('button');
+    b.type='button'; b.className='secondary';
+    b.textContent=layer ? layer.name+' #'+(stickers.indexOf(layer)+1) : '写真';
+    b.setAttribute('aria-pressed',String(layer===s));
+    b.onclick=()=>selectSticker(layer);
+    list.append(b);
+  }
+  update();
+}
+get('circle-mode').onclick=()=>{
+  circlePreview=!circlePreview;
+  get('circle-mode').textContent=circlePreview?'正方形表示':'円形表示';
+  get('circle-mode').setAttribute('aria-pressed',String(circlePreview));
+  update();
+};
+const noRing=document.createElement('button');
+noRing.type='button';noRing.className='ring';noRing.textContent='リングなし';
+noRing.onclick=()=>{++ringVersion;ringPending=false;ring=undefined;selectedButton?.setAttribute('aria-pressed','false');selectedButton=noRing;noRing.setAttribute('aria-pressed','true');get('ring-status').textContent='';update();};
+get('rings').append(noRing);
+get('sticker-flip').onclick=()=>{if(activeSticker){activeSticker.flip=!activeSticker.flip;update();}};
+get('sticker-delete').onclick=()=>{if(activeSticker){stickers.splice(stickers.indexOf(activeSticker),1);selectSticker(null);}};
+function reorder(delta){if(!activeSticker)return;const i=stickers.indexOf(activeSticker),j=i+delta;if(j>=0&&j<stickers.length){[stickers[i],stickers[j]]=[stickers[j],stickers[i]];selectSticker(activeSticker);}}
+get('sticker-front').onclick=()=>reorder(1);
+get('sticker-back').onclick=()=>reorder(-1);
+async function loadStickers(){
+  const status=get('sticker-status');
+  try{
+    const response=await fetch('./stickers.json',{cache:'no-cache'});
+    if(!response.ok)throw Error();
+    const entries=await response.json();
+    status.textContent=entries.length?'':'ミニキャラは準備中です。';
+    for(const {name,file} of entries){
+      const b=document.createElement('button'), image=new Image(), label=document.createElement('span');
+      b.type='button';b.className='ring';image.alt='';image.src='./stickers/'+encodeURIComponent(file);label.textContent=name;b.append(image,label);
+      b.onclick=async()=>{try{await image.decode();const s={...defaults,x:350,y:350,image,name,flip:false};stickers.push(s);selectSticker(s);}catch{status.textContent='素材を読み込めませんでした。';}};
+      get('stickers').append(b);
+    }
+  }catch{status.textContent='ミニキャラ一覧を取得できませんでした。';}
+}
+selectSticker(null);
 loadRings();
+loadStickers();
