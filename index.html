@@ -22,8 +22,9 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
+  <div class="site-light" aria-hidden="true"></div>
   <header class="hero">
-    <div class="hero-light" aria-hidden="true"></div>
+    
     <div class="hero-inner">
       <h1><img class="hero-logo" src="./assets/animals-logo.png" width="1101" height="108" alt="ANIMALS"></h1>
       <p>OFFICIAL ICON RING MAKER</p>
@@ -48,6 +49,7 @@
         </label>
         <p id="photo-status" class="hint" role="status">画像はこの端末のブラウザ内で処理されます。</p>
       </section>
+      <div class="editor-group">
       <section class="preview panel" aria-labelledby="preview-title">
         <div class="section-heading">
           <h2 id="preview-title">プレビュー</h2><button id="circle-mode" class="secondary" type="button" aria-pressed="false">円形表示</button>
@@ -90,6 +92,7 @@
         <button id="share" class="secondary" type="button" disabled hidden>共有・画像を保存</button>
         <button id="open-image" class="secondary" type="button" hidden>画像を開いて保存</button>
         <p id="export-status" class="hint" role="status"></p>
+      </div>
       </div>
     </div>
   </main>
