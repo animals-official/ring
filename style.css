@@ -512,12 +512,12 @@ main::before,main::after{
   background:
     repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px),
     linear-gradient(135deg,#222428 0%,#15171a 22%,#42454a 22.2%,#08090b 22.6%,#101215 24%,#1c1e21 48%,#35383d 48.2%,#08090b 48.6%,#121417 50%,#1b1d20 76%,#303338 76.2%,#08090b 76.6%,#101113 78%);
-  background-size:auto,100% 560px;
-  background-repeat:repeat;
+  background-size:auto,100% 100%;
+  background-repeat:repeat,no-repeat;
   box-shadow:none;
 }
 main::after{transform:scaleX(-1)}
 main:has(.stage.circle-preview)::before,main:has(.stage.circle-preview)::after{box-shadow:none}
 @media(max-width:720px){
-  main::before,main::after{background-size:auto,100% 300px}
+  main::before,main::after{background-size:auto,100% 100%}
 }
