@@ -420,3 +420,12 @@ footer{background:#0a080b;border-top:1px solid #41352d}footer p{color:#d4b982}fo
 .hero .hero-inner::after{content:"";display:block;width:min(70%,380px);height:1px;margin:clamp(20px,3vw,34px) auto 0;background:linear-gradient(90deg,transparent,#d4b98288,transparent)}
 @media(max-width:720px){.hero{padding:38px 0 22px}.hero .hero-logo{width:min(100%,400px)}.hero .hero-inner p{letter-spacing:.16em}}
 @media(prefers-reduced-motion:reduce){.hero-light{animation:none}}
+
+/* DARK JUNGLE — original vector foliage, outside the editor only */
+body{background:#0a080b}
+main{position:relative;isolation:isolate;background:none}
+main::before,main::after{content:"";position:fixed;top:0;bottom:0;width:clamp(70px,calc((100vw - 1120px)/2 + 60px),420px);pointer-events:none;z-index:-1;background:url("./assets/dark-jungle.svg") center center / cover no-repeat;opacity:.85;mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
+main::before{left:0}main::after{right:0;transform:scaleX(-1)}
+.workspace{position:relative;z-index:1}
+.hero,footer{position:relative;z-index:2}
+@media(max-width:720px){main::before,main::after{width:65px;opacity:.45}}
