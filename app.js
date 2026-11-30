@@ -289,7 +289,6 @@ async function loadRings() {
       label.textContent = name;
       button.append(image, label);
       button.addEventListener('click', () => {
-        openPhotoPicker();
         chooseRing(button, image, url);
       });
       return { button, image, url };
