@@ -396,3 +396,5 @@ async function loadStickers(){
 selectSticker(null);
 loadRings();
 loadStickers();
+
+for(const type of ['rings','stickers']){get('tab-'+type).addEventListener('click',()=>{for(const t of ['rings','stickers']){get('tab-'+t).setAttribute('aria-pressed',String(t===type));get(t==='rings'?'ring-pane':'sticker-pane').hidden=t!==type;}});}
