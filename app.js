@@ -45,6 +45,9 @@ function composite(target) {
   if (photo) {
     ctx.save();
 
+    ctx.beginPath();
+    ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2, 0, Math.PI * 2);
+    ctx.clip();
     ctx.translate(SIZE / 2 + position.x, SIZE / 2 + position.y);
     ctx.rotate(position.angle * Math.PI / 180);
     const scale = SIZE / Math.min(photo.width, photo.height) * position.zoom;
@@ -75,6 +78,8 @@ function composite(target) {
 function update() {
   composite(canvas);
   canvas.style.clipPath = circlePreview ? 'circle(50%)' : 'none';
+  canvas.parentElement.style.borderRadius = circlePreview ? '50%' : '3px';
+  canvas.parentElement.style.overflow = 'hidden';
   const editing = activeSticker || position;
   get('adjust-title').textContent = activeSticker ? 'ミニキャラを調整' : '写真を調整';
   get('sticker-tools').hidden = !activeSticker;
