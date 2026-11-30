@@ -498,10 +498,10 @@ main::before,main::after{
   border:0;box-shadow:none;
   transition:box-shadow 350ms ease;
 }
-main::before{left:calc((100% - 100vw)/2);border-left:1px solid #63303a}
-main::after{right:calc((100% - 100vw)/2);border-right:1px solid #63303a;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#00000008 1px 3px),linear-gradient(270deg,#17181a,#101113 65%,#090a0b)}
-main:has(.stage.circle-preview)::before{box-shadow:inset 2px 0 #ff5365,inset 18px 0 28px -18px #ff244a}
-main:has(.stage.circle-preview)::after{box-shadow:inset -2px 0 #ff5365,inset -18px 0 28px -18px #ff244a}
+main::before{left:calc((100% - 100vw)/2);border-left:1px solid #45484d}
+main::after{right:calc((100% - 100vw)/2);border-right:1px solid #45484d;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#00000008 1px 3px),linear-gradient(270deg,#17181a,#101113 65%,#090a0b)}
+main:has(.stage.circle-preview)::before{box-shadow:inset 2px 0 #ffffff,inset 18px 0 28px -18px #ffffff}
+main:has(.stage.circle-preview)::after{box-shadow:inset -2px 0 #ffffff,inset -18px 0 28px -18px #ffffff}
 .workspace .jog-wheel .stage{transition:border-radius 350ms cubic-bezier(.22,.61,.36,1),box-shadow 350ms ease,border-color 350ms ease}
-.workspace .jog-wheel .stage.circle-preview{border-color:#ff6576;box-shadow:0 0 0 1px #ff344c,0 0 9px #ff344caa,0 0 20px #ff244a55}
+.workspace .jog-wheel .stage.circle-preview{border-color:#ffffff;box-shadow:0 0 0 1px #ffffff,0 0 9px #ffffffaa,0 0 20px #ffffff55}
 @media(prefers-reduced-motion:reduce){main::before,main::after,.workspace .jog-wheel .stage{transition:none}}
