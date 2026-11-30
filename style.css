@@ -408,3 +408,15 @@ main{min-width:0;background:radial-gradient(ellipse at 50% 0,#40121c44,transpare
 footer{background:#0a080b;border-top:1px solid #41352d}footer p{color:#d4b982}footer small{color:#a6a0a2}
 @media(max-width:720px){html,body{max-width:100%;overflow-x:clip}main{width:100%;max-width:100%;padding-inline:10px}.workspace{width:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "rings" "photo" "preview" "adjust" "actions";grid-template-rows:auto;align-items:stretch;gap:12px;padding:9px}.workspace > .panel,.workspace > .actions,.workspace > .deck-brand{width:100%;max-width:100%;min-width:0;align-self:stretch}.workspace .preview{padding:8px}.workspace .rings .ring{flex:0 0 82px;max-width:82px}.workspace .faders,.workspace .upload,.workspace .actions button{width:100%;max-width:100%;min-width:0}.workspace .layer-buttons{max-width:100%;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.workspace button{transition:none!important;transform:none!important}}
+
+/* Premium brand header: original logo, CSS lighting only. */
+.hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#42131d 0%,#190e14 42%,#0a080b 82%);padding:clamp(40px,7vw,96px) 0 clamp(28px,4vw,54px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 85px,#d4b98208 86px,transparent 87px 170px);mask-image:linear-gradient(#000,transparent)}
+.hero-light{position:absolute;inset:-70% -35%;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#d4b98208 44%,#d4b98220 49%,#d4b98208 54%,transparent 62%);animation:premium-light 12s ease-in-out infinite alternate}
+@keyframes premium-light{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
+.hero .hero-inner{position:relative;margin:0 auto;padding:0 clamp(20px,5vw,48px);text-align:center}
+.hero .hero-logo{width:min(100%,540px);height:auto;filter:drop-shadow(0 4px 20px #0009);margin:0 auto}
+.hero .hero-inner p{color:#d4b982;font-size:clamp(.62rem,2.4vw,.86rem);font-weight:650;letter-spacing:.24em;margin:clamp(14px,2vw,24px) 0 0}
+.hero .hero-inner::after{content:"";display:block;width:min(70%,380px);height:1px;margin:clamp(20px,3vw,34px) auto 0;background:linear-gradient(90deg,transparent,#d4b98288,transparent)}
+@media(max-width:720px){.hero{padding:38px 0 22px}.hero .hero-logo{width:min(100%,400px)}.hero .hero-inner p{letter-spacing:.16em}}
+@media(prefers-reduced-motion:reduce){.hero-light{animation:none}}
