@@ -35,7 +35,7 @@
       <section class="panel ring-panel" aria-labelledby="rings-title">
         <div class="section-heading"><h2 id="rings-title">リングを選ぶ</h2><span class="deck-label">PERFORMANCE PADS</span></div>
         <p id="ring-status" class="hint" role="status">リングを読み込み中…</p>
-        <div id="rings" class="rings" role="group" aria-labelledby="rings-title"></div>
+        <div id="rings" class="rings" role="group" aria-labelledby="rings-title"></div><h2>ミニキャラを追加</h2><p id="sticker-status" class="hint" role="status"></p><div id="stickers" class="rings"></div>
       </section>
       <section class="panel photo-panel" aria-labelledby="photo-title">
         <div class="section-heading"><h2 id="photo-title">写真を選ぶ</h2><span class="deck-label">SOURCE</span></div>
@@ -48,7 +48,7 @@
       </section>
       <section class="preview panel" aria-labelledby="preview-title">
         <div class="section-heading">
-          <h2 id="preview-title">プレビュー</h2>
+          <h2 id="preview-title">プレビュー</h2><button id="circle-mode" class="secondary" type="button" aria-pressed="false">円形表示</button>
           <button id="remove-photo" class="text-button" type="button" aria-label="写真を削除" title="写真を削除" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></svg></button>
         </div>
         <div class="jog-wheel">
@@ -64,7 +64,7 @@
           <h2 id="adjust-title">写真を調整</h2>
           <button id="reset" class="text-button" type="button" disabled>リセット</button>
         </div>
-        <div class="faders">
+        <div id="sticker-layers" class="layer-buttons"></div><div id="sticker-tools" class="layer-buttons" hidden><button id="sticker-flip" class="secondary" type="button">左右反転</button><button id="sticker-front" class="secondary" type="button">前へ</button><button id="sticker-back" class="secondary" type="button">後ろへ</button><button id="sticker-delete" class="secondary" type="button">削除</button></div><div class="faders">
           <div class="fader">
             <label class="slider" for="zoom">拡大・縮小 <output id="zoom-value" for="zoom">100%</output></label>
             <input id="zoom" type="range" min="50" max="400" value="100" disabled>
