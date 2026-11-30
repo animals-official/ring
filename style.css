@@ -551,3 +551,11 @@ body::before,body::after{display:none}
   .editor-group>.actions{padding:6px}
 }
 @media(prefers-reduced-motion:reduce){.site-light::before{animation:none}}
+
+/* Mobile: viewport-sized moving light instead of a page-height diagonal. */
+@media(max-width:720px){
+  .site-light{position:fixed;inset:0;overflow:hidden}
+  .site-light::before{inset:-15% -55%;background:linear-gradient(115deg,transparent 28%,#d4b98212 40%,#d4b98240 49%,#d4b98212 58%,transparent 70%);animation:mobile-ambient-sweep 9s ease-in-out infinite alternate;will-change:transform;-webkit-transform:translate3d(-25%,0,0);transform:translate3d(-25%,0,0)}
+}
+@keyframes mobile-ambient-sweep{from{transform:translate3d(-25%,0,0)}to{transform:translate3d(25%,0,0)}}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){.site-light::before{animation:none;transform:none;will-change:auto}}
