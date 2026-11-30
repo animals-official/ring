@@ -551,3 +551,9 @@ body::before,body::after{display:none}
   .editor-group>.actions{padding:6px}
 }
 @media(prefers-reduced-motion:reduce){.site-light::before{animation:none}}
+
+/* Viewport-sized moving light: avoid stretching the beam across the entire long page. */
+.site-light{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.site-light::before{inset:-25% -40%;background:radial-gradient(ellipse at 32% 30%,#d4b98238 0%,#d4b98214 24%,transparent 52%),linear-gradient(115deg,transparent 32%,#d4b98210 42%,#d4b98235 49%,#d4b98210 56%,transparent 66%);animation:ambient-sweep 7s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes ambient-sweep{0%{transform:translate3d(-23%,-5%,0);opacity:.65}100%{transform:translate3d(23%,5%,0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.site-light::before{animation:none;transform:none;opacity:.8;will-change:auto}}
